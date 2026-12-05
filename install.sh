@@ -2,7 +2,7 @@
 # quocchienn
 # curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 
-SHA256=50f4af84dbacb4f3014fbda15d83c00e159a1e2acfc598d4ceb903854594489e
+SHA256=e93f7151ce2f4116b57cb834ffb4effe34dd2705442ca71b32b1db55a571acef
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
