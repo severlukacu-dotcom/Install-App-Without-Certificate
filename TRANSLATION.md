@@ -1,37 +1,24 @@
 # Tiến độ Việt hóa – Cài App Không Chứng Chỉ
 
-**Mức độ:** B1  
 **Phiên bản:** 2.1.0-vi  
-**Trạng thái:** ✅ Sẵn sàng sử dụng
+**SHA256:** `9cd3ac62d378ad0adb2e60868cff61e8ac7a5ca40106ca31733b07b07898e57f`
 
-## Thông tin bản build
+## Tính năng mới
 
-| Mục | Giá trị |
-|-----|--------|
-| File | `ashell/bin/siboot.zip` |
-| Kích thước | 411.613 bytes |
-| SHA256 | `cc4868e6dcaea5722b985c41f713bc6bbdaa59cf864af1f6779db6cf46f03e45` |
-| Nguồn | Dựa trên FrizzleM/siboot 2.1.0 |
+- **Import pairing file** trong Tools › Pairing
+- Hỗ trợ file Remote Pairing từ idevice_pair / StikPair / SideInstaller
+- (Vẫn yêu cầu iOS 26.4+ cho file Remote Pairing; iOS 27+ vẫn tự ghép nối được)
 
 ## Đã Việt hóa
 
-- Hướng dẫn Pairing (toàn bộ)
-- Thông báo hết App ID / không ký được / đăng ký thiết bị
-- Trạng thái kiểm tra Wi-Fi & LocalDevVPN
-- Hướng dẫn kết nối LocalDevVPN
-- Một số thông báo trạng thái khác
-- `install.sh` hoàn toàn tiếng Việt
+- Hướng dẫn Pairing
+- Một số thông báo trạng thái / lỗi
+- `install.sh` tiếng Việt
 
-## Cách cài đặt
-
-Mở **a-Shell** hoặc **a-Shell mini**, dán lệnh sau:
+## Cách cài
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 ```
 
-Lần sau chỉ cần gõ: `siboot`
-
-## Lưu ý
-
-Các phần giao diện còn lại (tên tab, một số nút…) vẫn đang tiếng Anh. Có thể tiếp tục Việt hóa sau.
+Sau khi cài: mở **Tools → Pairing → Import pairing file** để chọn file `.plist`.
