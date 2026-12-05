@@ -3,17 +3,13 @@
 # Dán vào a-Shell hoặc a-Shell mini rồi nhấn Return:
 #   curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 #
-# Bản này dựa trên siboot của FrizzleM, được Việt hóa độc lập.
-# SHA256 và phiên bản bên dưới tương ứng với bản gốc đang dùng.
+# Bản này dựa trên siboot của FrizzleM, đã Việt hóa một số chuỗi quan trọng.
 
-SHA256=6f696923727d3318984f2ee0fa9cc7e740f0f5f236e7f9ae34a75fd1739b7abe
-VERSION=2.1.0
+SHA256=cc4868e6dcaea5722b985c41f713bc6bbdaa59cf864af1f6779db6cf46f03e45
+VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
-
-# Hiện tại vẫn tải từ repo gốc (FrizzleM). Khi đã Việt hóa xong phần Python
-# sẽ chuyển sang host trên repo này.
-BASES="${SIBOOT_BASE:-https://raw.githubusercontent.com/FrizzleM/siboot/$BRANCH https://cdn.jsdelivr.net/gh/FrizzleM/siboot@$BRANCH https://fastly.jsdelivr.net/gh/FrizzleM/siboot@$BRANCH https://gcore.jsdelivr.net/gh/FrizzleM/siboot@$BRANCH}"
+BASES="${SIBOOT_BASE:-https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/$BRANCH https://cdn.jsdelivr.net/gh/severlukacu-dotcom/Install-App-Without-Certificate@$BRANCH https://fastly.jsdelivr.net/gh/severlukacu-dotcom/Install-App-Without-Certificate@$BRANCH https://gcore.jsdelivr.net/gh/severlukacu-dotcom/Install-App-Without-Certificate@$BRANCH}"
 
 DOCS="$HOME/Documents"
 WORK="$DOCS/.siboot/install"
@@ -36,7 +32,6 @@ if [ "$ok" = 1 ]; then
 fi
 
 if [ "$ok" = 1 ]; then
-  # check.py: kiểm tra SHA-256 rồi đặt bản build vào đúng chỗ
   printf '%s\n' \
     'import hashlib' \
     'import sys' \
@@ -63,7 +58,7 @@ if [ "$ok" = 1 ]; then
     '    print("Đã cài đặt siboot %s thành công." % version)' \
     > "$WORK/check.py"
 
-  echo "Đang tải siboot $VERSION..."
+  echo "Đang tải Cài App Không Chứng Chỉ $VERSION..."
   for base in $BASES; do
     if [ ! -f "$WORK/done" ]; then
       rm -f "$WORK/siboot.zip"
