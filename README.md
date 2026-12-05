@@ -38,6 +38,12 @@ Lần sau chỉ cần gõ `siboot` trong a-Shell.
 | `siboot log` | Xem nhật ký khi gặp lỗi |
 | `siboot --version` | Xem phiên bản |
 
+## Tiến độ Việt hóa
+
+Xem file [TRANSLATION.md](TRANSLATION.md) để biết chi tiết tiến độ và danh sách chuỗi đã dịch.
+
+Hiện tại phần giao diện chính vẫn đang dùng bản gốc tiếng Anh. Các chuỗi quan trọng (pairing, thông báo lỗi, tab) đang được Việt hóa dần.
+
 ## Lưu ý quan trọng
 
 - Chỉ chạy script từ nguồn chính thức của repo này.
