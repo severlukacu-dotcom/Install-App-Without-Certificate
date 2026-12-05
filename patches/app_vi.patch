@@ -1,0 +1,106 @@
+--- /tmp/app.py	2026-12-05 11:57:26.626410429 +0000
++++ /tmp/app_vi.py	2026-12-05 11:57:42.870410429 +0000
+@@ -24,9 +24,9 @@
+ STEPS = ("network", "pair", "connect", "signin", "download", "sign", "install", "finish")
+ PENDING, ACTIVE, WAITING, DONE, FAILED = "pending", "active", "waiting", "done", "failed"
+ 
+-DEVMODE_OFF = "Developer Mode is off."
+-NO_DEVICE = "This iPhone isn't paired yet. Pair it in Tools › Pairing."
+-BUSY = "siboot is busy. Try again when it’s done."
++DEVMODE_OFF = "Chế độ Nhà phát triển đang tắt."
++NO_DEVICE = "iPhone này chưa được ghép nối. Hãy ghép nối trong Công cụ › Ghép nối."
++BUSY = "siboot đang bận. Hãy thử lại khi xong."
+ 
+ 
+ class Failure(Exception):
+@@ -111,17 +111,17 @@
+     """A signing failure, with SideInstaller's guide for it when there's one."""
+     m = str(e).lower()
+     if "app id" in m and ("all 10" in m or "no app id left" in m):
+-        guide = {"title": "Out of App IDs", "action": None, "steps": [
+-            "A free Apple ID gets 10 App IDs a week, one per app.", "Wait for one to expire, or use another Apple ID."]}
++        guide = {"title": "Đã hết App ID", "action": None, "steps": [
++            "Apple ID miễn phí được cấp 10 App ID mỗi tuần, mỗi ứng dụng dùng 1 cái.", "Hãy đợi một cái hết hạn, hoặc dùng Apple ID khác."]}
+     elif "1102" in m:
+-        guide = {"title": "Apple won't sign for this Apple ID", "action": None, "steps": [
+-            "Apple's developer services aren't available to this Apple ID.", "Use another Apple ID."]}
++        guide = {"title": "Apple không ký ứng dụng cho Apple ID này", "action": None, "steps": [
++            "Dịch vụ nhà phát triển của Apple không khả dụng với Apple ID này.", "Hãy dùng Apple ID khác."]}
+     elif "2160" in m:
+-        guide = {"title": "Verify the Apple ID's email", "action": None, "steps": [
+-            "Verify your email at account.apple.com.", "Then install again."]}
++        guide = {"title": "Xác minh email của Apple ID", "action": None, "steps": [
++            "Hãy xác minh email tại account.apple.com.", "Sau đó cài đặt lại."]}
+     elif "register this iphone" in m or "8220" in m:
+-        guide = {"title": "Apple wouldn't register this iPhone", "action": None, "steps": [
+-            "A team can register 100 devices a year.", "Try again later, or use another Apple ID."]}
++        guide = {"title": "Apple không đăng ký được iPhone này", "action": None, "steps": [
++            "Một nhóm chỉ được đăng ký tối đa 100 thiết bị mỗi năm.", "Hãy thử lại sau, hoặc dùng Apple ID khác."]}
+     else:
+         guide = None
+     return Failure(str(e), guide)
+@@ -497,13 +497,13 @@
+         """A new pairing: announced to Settings, the code shown when it asks
+         (on the page, and in the Picture in Picture that keeps a-Shell
+         running behind Settings)."""
+-        go = self.ask("pairing", "Pair this iPhone", button="Start pairing", steps=[
+-            "Tap Start pairing, then open Settings › Privacy & Security › Developer Mode.",
+-            "Tap Pair with siboot at the bottom.",
+-            "Enter your passcode, then siboot's code.",
+-            "Come back to %s." % ashell.app_name()], notes=[
+-            "No Developer Mode in Settings? It appears once pairing starts.",
+-            "A Picture in Picture keeps siboot running while you're in Settings, and shows the code."]) is True
++        go = self.ask("pairing", "Pair this iPhone", button="Bắt đầu ghép nối", steps=[
++            "Nhấn Bắt đầu ghép nối, sau đó mở Cài đặt → Quyền riêng tư & Bảo mật → Chế độ Nhà phát triển.",
++            "Nhấn Ghép nối với siboot ở phía dưới.",
++            "Nhập mật mã của bạn, sau đó nhập mã 6 số của siboot.",
++            "Quay lại %s." % ashell.app_name()], notes=[
++            "Không thấy Chế độ Nhà phát triển? Nó sẽ xuất hiện khi quá trình ghép nối bắt đầu.",
++            "Hình ảnh trong hình (PiP) giúp siboot tiếp tục chạy khi bạn đang ở Cài đặt và hiển thị mã."]) is True
+         if not go:
+             raise Cancelled("Pairing cancelled.")
+ 
+@@ -602,7 +602,7 @@
+         team = teams[0]
+         if len(teams) > 1:
+             labels = ["%s · %s (%s)" % ("Free" if t.free else "Paid", t.name, t.id) for t in teams]
+-            pick = self.choose("Which team signs?", "Free teams' apps last 7 days, paid teams' a year.", labels)
++            pick = self.choose("Which team signs?", "Ứng dụng của nhóm miễn phí có hiệu lực 7 ngày, nhóm trả phí có hiệu lực 1 năm.", labels)
+             if pick not in labels:
+                 raise Cancelled("Cancelled.")
+             team = teams[labels.index(pick)]
+@@ -845,7 +845,7 @@
+         # LocalDevVPN isn't on, the IPA is got first (step 5, early), then
+         # LocalDevVPN is asked for.
+         self.set_step("network", ACTIVE)
+-        self.status("Checking Wi-Fi and LocalDevVPN")
++        self.status("Đang kiểm tra Wi-Fi và LocalDevVPN")
+         asked, early = False, None
+         while True:
+             why = session_mod.route()
+@@ -869,13 +869,13 @@
+                         log("install: no download before LocalDevVPN: %s" % words(e))
+                         self.set_step("download", PENDING)
+                 self.set_step("network", WAITING)
+-                if not self.guide("Connect LocalDevVPN", ["Open LocalDevVPN and tap Connect.",
+-                                                          "Come back and tap Continue."], [], "Continue"):
++                if not self.guide("Kết nối LocalDevVPN", ["Mở LocalDevVPN và nhấn Kết nối.",
++                                                          "Quay lại và nhấn Tiếp tục."], [], "Tiếp tục"):
+                     raise Cancelled("Install cancelled.")
+                 self.set_step("network", ACTIVE)
+                 continue
+             raise Failure(why, {"title": "Connect LocalDevVPN", "action": None, "steps": [
+-                "Join Wi-Fi.", "Open LocalDevVPN and tap Connect.", "Tap Install again."]})
++                "Hãy kết nối Wi-Fi.", "Mở LocalDevVPN và nhấn Kết nối.", "Nhấn Cài đặt lại."]})
+         self.set_step("network", DONE)
+ 
+         # 2 · Get pairing file, 3 · Open the device link.
+@@ -887,7 +887,7 @@
+                 paired_now = True
+             self.set_step("pair", DONE)
+             self.set_step("connect", ACTIVE)
+-            self.status("Opening the device link")
++            self.status("Đang mở liên kết thiết bị")
+             # An iPhone paired just now starts its pairing service then: looked for again a few times.
+             last = None
+             for attempt in range(3 if paired_now else 1):
