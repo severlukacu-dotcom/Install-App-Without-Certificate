@@ -1,8 +1,8 @@
 #!/bin/sh
-# quocchienn
+# quocchienn - Cài App Không Chứng Chỉ
 # curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 
-SHA256=fafa1d431a87b8c717a41164875074e4b256ee56ae3b8136af1569dbbaa659bc
+SHA256=672e22e49500e6dd5327c12dbc8638a769b721dfff00c512cde88db82e678403
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
@@ -13,13 +13,43 @@ WORK="$DOCS/.siboot/install"
 ok=1
 installed=0
 
-if [ "$TERM_PROGRAM" != "a-Shell" ]; then echo "Chỉ chạy trong a-Shell."; ok=0; fi
+if [ "$TERM_PROGRAM" != "a-Shell" ]; then
+  echo "Chỉ chạy trong a-Shell / a-Shell mini."
+  ok=0
+fi
+
 if [ "$ok" = 1 ]; then
   rm -rf "$WORK"
   mkdir -p "$WORK" "$DOCS/bin" 2>/dev/null || { echo "Không ghi được $DOCS."; ok=0; }
 fi
+
 if [ "$ok" = 1 ]; then
-  printf '%s\n' 'import hashlib' 'import sys' '' 'path, want, done, base = sys.argv[1:5]' 'host = base.split("://")[-1].split("/")[0]' 'try:' '    with open(path, "rb") as f:' '        data = f.read()' 'except OSError:' '    data = b""' 'if not data:' '    print("Không tải được từ %s." % host)' 'elif hashlib.sha256(data).hexdigest() != want:' '    print("Sai mã từ %s." % host)' 'else:' '    for name in [m for m in sys.modules if m == "siboot" or m.startswith("siboot.")]:' '        del sys.modules[name]' '    sys.path.insert(0, path)' '    from siboot import update' '    version = update.place(path, want)' '    with open(done, "w") as f:' '        f.write(version)' '    print("Đã cài %s." % version)' > "$WORK/check.py"
+  printf '%s\n' \
+    'import hashlib' \
+    'import sys' \
+    '' \
+    'path, want, done, base = sys.argv[1:5]' \
+    'host = base.split("://")[-1].split("/")[0]' \
+    'try:' \
+    '    with open(path, "rb") as f:' \
+    '        data = f.read()' \
+    'except OSError:' \
+    '    data = b""' \
+    'if not data:' \
+    '    print("Không tải được từ %s." % host)' \
+    'elif hashlib.sha256(data).hexdigest() != want:' \
+    '    print("Sai mã từ %s." % host)' \
+    'else:' \
+    '    for name in [m for m in sys.modules if m == "siboot" or m.startswith("siboot.")]:' \
+    '        del sys.modules[name]' \
+    '    sys.path.insert(0, path)' \
+    '    from siboot import update' \
+    '    version = update.place(path, want)' \
+    '    with open(done, "w") as f:' \
+    '        f.write(version)' \
+    '    print("Đã cài quocchienn %s." % version)' \
+    > "$WORK/check.py"
+
   echo "Đang tải quocchienn $VERSION..."
   for base in $BASES; do
     if [ ! -f "$WORK/done" ]; then
@@ -28,7 +58,20 @@ if [ "$ok" = 1 ]; then
       python3 "$WORK/check.py" "$WORK/siboot.zip" "$SHA256" "$WORK/done" "$base"
     fi
   done
-  if [ -f "$WORK/done" ]; then installed=1; echo "Lần sau: siboot"; else echo "Tải thất bại."; fi
+
+  if [ -f "$WORK/done" ]; then
+    installed=1
+    echo "Lần sau gõ: quocchienn"
+  else
+    echo "Tải thất bại."
+  fi
   rm -rf "$WORK"
 fi
-if [ "$installed" = 1 ] && [ -z "$SIBOOT_NO_START" ]; then python3 "$DOCS/bin/siboot"; fi
+
+if [ "$installed" = 1 ] && [ -z "$SIBOOT_NO_START" ]; then
+  if [ -x "$DOCS/bin/quocchienn" ]; then
+    python3 "$DOCS/bin/quocchienn"
+  else
+    python3 "$DOCS/bin/siboot"
+  fi
+fi
