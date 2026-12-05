@@ -1,11 +1,8 @@
 #!/bin/sh
-# Cài App Không Chứng Chỉ (bản Việt hóa của siboot)
-# Dán vào a-Shell hoặc a-Shell mini rồi nhấn Return:
-#   curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
-#
-# Bản Việt hóa + Import pairing file (accept */* để chọn được trên iOS Files)
+# Cài App Không Chứng Chỉ
+# curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 
-SHA256=62d90abdc59648b598bbbeee9df45ed16eed24fb5920325ec86e85c06b0464ba
+SHA256=69ff2a891368d29523767a4acb84faa36375625de847f71d0107b615058f2551
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
@@ -17,8 +14,7 @@ ok=1
 installed=0
 
 if [ "$TERM_PROGRAM" != "a-Shell" ]; then
-  echo "Công cụ này chỉ chạy trong a-Shell hoặc a-Shell mini (miễn phí trên App Store)."
-  echo "Hãy mở một trong hai ứng dụng đó rồi dán dòng lệnh sau:"
+  echo "Công cụ này chỉ chạy trong a-Shell hoặc a-Shell mini."
   echo "  curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh"
   ok=0
 fi
@@ -26,7 +22,7 @@ fi
 if [ "$ok" = 1 ]; then
   rm -rf "$WORK"
   if ! mkdir -p "$WORK" "$DOCS/bin" 2>/dev/null; then
-    echo "Không thể ghi vào thư mục $DOCS."
+    echo "Không thể ghi vào $DOCS."
     ok=0
   fi
 fi
@@ -44,9 +40,9 @@ if [ "$ok" = 1 ]; then
     'except OSError:' \
     '    data = b""' \
     'if not data:' \
-    '    print("Không nhận được dữ liệu từ %s; đang thử nguồn tiếp theo." % host)' \
+    '    print("Không nhận được dữ liệu từ %s." % host)' \
     'elif hashlib.sha256(data).hexdigest() != want:' \
-    '    print("Bản tải từ %s không khớp với mã kiểm tra của script này." % host)' \
+    '    print("Bản tải từ %s không khớp mã kiểm tra." % host)' \
     'else:' \
     '    for name in [m for m in sys.modules if m == "siboot" or m.startswith("siboot.")]:' \
     '        del sys.modules[name]' \
@@ -55,7 +51,7 @@ if [ "$ok" = 1 ]; then
     '    version = update.place(path, want)' \
     '    with open(done, "w") as f:' \
     '        f.write(version)' \
-    '    print("Đã cài đặt siboot %s thành công." % version)' \
+    '    print("Đã cài đặt %s thành công." % version)' \
     > "$WORK/check.py"
 
   echo "Đang tải Cài App Không Chứng Chỉ $VERSION..."
@@ -69,11 +65,9 @@ if [ "$ok" = 1 ]; then
 
   if [ -f "$WORK/done" ]; then
     installed=1
-    echo "Lần sau chỉ cần gõ: siboot"
-    echo ""
+    echo "Lần sau gõ: siboot"
   else
-    echo "Không thể tải được. Hãy kiểm tra kết nối mạng,"
-    echo "đợi vài phút rồi dán lại dòng lệnh."
+    echo "Không tải được. Kiểm tra mạng rồi thử lại."
   fi
   rm -rf "$WORK"
 fi
