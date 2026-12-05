@@ -3,10 +3,9 @@
 # Dán vào a-Shell hoặc a-Shell mini rồi nhấn Return:
 #   curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 #
-# Bản này dựa trên siboot của FrizzleM, đã Việt hóa một số chuỗi quan trọng
-# và thêm chức năng Import pairing file (hỗ trợ file Remote Pairing từ máy tính).
+# Bản Việt hóa + Import pairing file (accept */* để chọn được trên iOS Files)
 
-SHA256=9cd3ac62d378ad0adb2e60868cff61e8ac7a5ca40106ca31733b07b07898e57f
+SHA256=62d90abdc59648b598bbbeee9df45ed16eed24fb5920325ec86e85c06b0464ba
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
