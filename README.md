@@ -9,7 +9,7 @@ Công cụ giúp bạn cài đặt ứng dụng (SideStore, LiveContainer, SideI
 
 ## Yêu cầu
 
-- iPhone / iPad chạy **iOS 27 trở lên**
+- iPhone / iPad chạy **iOS 26.4 đến 27**
 - Kết nối Wi-Fi
 - Ứng dụng **a-Shell** hoặc **a-Shell mini** (miễn phí trên App Store)
 - Ứng dụng **LocalDevVPN** (miễn phí trên App Store)
