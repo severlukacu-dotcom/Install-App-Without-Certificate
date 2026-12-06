@@ -32,7 +32,7 @@ Lần sau chỉ cần gõ `siboot` trong a-Shell.
 
 | Lệnh | Mô tả |
 |------|--------|
-| `siboot` | Mở giao diện chính |
+| `quocchienn` | Mở giao diện chính |
 | `siboot refresh` | Gia hạn tất cả app đã cài (rất hữu ích với Apple ID miễn phí – 7 ngày) |
 | `siboot update` | Cập nhật bản mới nhất |
 | `siboot log` | Xem nhật ký khi gặp lỗi |
