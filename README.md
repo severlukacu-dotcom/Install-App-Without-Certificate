@@ -1,60 +1,110 @@
-# Cài App Không Chứng Chỉ
+# quocchienn — Cài App Không Chứng Chỉ
 
-**Bản Việt hóa độc lập của [siboot](https://github.com/FrizzleM/siboot)**
+Bản Việt hóa độc lập của [siboot](https://github.com/FrizzleM/siboot).
 
-Công cụ giúp bạn cài đặt ứng dụng (SideStore, LiveContainer, SideInstaller, AltStore, Madeira hoặc bất kỳ file IPA nào) trực tiếp trên iPhone **không cần máy tính**, **không cần chứng chỉ doanh nghiệp**.
+Cài **SideInstaller**, **SideStore**, **LiveContainer**, **AltStore**, **Madeira** hoặc mọi file **IPA** trên iPhone, trong **a-Shell**, không cần chứng chỉ doanh nghiệp.
 
-> Đây là bản Việt hóa (B1) – ưu tiên giao diện, hướng dẫn và thông báo chính.  
-> Bản gốc do FrizzleM phát triển. Bản này độc lập, không đồng bộ tự động với upstream.
+| | |
+|---|---|
+| Lệnh | `quocchienn` |
+| Telegram | [@quocchienn](https://t.me/quocchienn) |
+| Kênh | [t.me/shadowrocketunlockproappss](https://t.me/shadowrocketunlockproappss) |
+| Nhóm chat | [t.me/shadowrocketunlockproapps](https://t.me/shadowrocketunlockproapps) |
+| YouTube | [@quocchienn](https://youtube.com/@quocchienn) |
+
+---
+
+## Tương thích iOS
+
+| iOS | Trạng thái | Ghi chú |
+|-----|------------|--------|
+| **27+** | ✅ Khuyến nghị | Ghép nối ngay trên máy (không cần máy tính) |
+| **26.4 – 26.x** | ⚠️ Thử nghiệm | Cần **Remote Pairing** file (tạo 1 lần trên máy tính) → **Import pairing file** |
+| **17.4 – 26.3** | ⚠️ Thử nghiệm | Cần file pairing (Lockdown) tạo trên máy tính. Engine gốc tối ưu cho RPPairing; trên dải này nên ưu tiên SideInstaller nếu import không ổn |
+| **Dưới 17.4** | ❌ Không hỗ trợ | Dùng công cụ khác |
+
+**Lưu ý thẳng thắn:** lõi kỹ thuật kế thừa siboot (Remote Pairing / RPPairing). Tự ghép nối không máy tính ổn định nhất trên **iOS 27+**. iOS 17.4–26.x phụ thuộc file pairing import; không phải mọi máy/mọi file đều thành công.
+
+---
 
 ## Yêu cầu
 
-- iPhone / iPad chạy **iOS 26.4 đến 27**
-- Kết nối Wi-Fi
-- Ứng dụng **a-Shell** hoặc **a-Shell mini** (miễn phí trên App Store)
-- Ứng dụng **LocalDevVPN** (miễn phí trên App Store)
-- Tài khoản Apple ID (tài khoản miễn phí vẫn dùng được)
+- iPhone / iPad **iOS 17.4 trở lên** (27+ là tốt nhất)
+- Wi‑Fi
+- [a-Shell](https://apps.apple.com/app/id1473805438) hoặc [a-Shell mini](https://apps.apple.com/app/id1543537943) (miễn phí)
+- LocalDevVPN (miễn phí) — bật **Connect**
+- Apple ID (tài khoản miễn phí dùng được; app khoảng 7 ngày, cần refresh)
 
-## Cách sử dụng
+---
 
-1. Bật **Chế độ Nhà phát triển** (Settings → Privacy & Security → Developer Mode) rồi khởi động lại máy.
-2. Mở **LocalDevVPN** và nhấn **Connect**.
-3. Mở **a-Shell** (hoặc a-Shell mini), dán dòng lệnh bên dưới rồi nhấn Return:
+## Cài đặt
+
+1. Bật **Chế độ Nhà phát triển** (Cài đặt → Quyền riêng tư và Bảo mật), khởi động lại nếu được hỏi.
+2. Mở **LocalDevVPN** → **Connect**.
+3. Mở **a-Shell**, dán lệnh rồi Return:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 ```
 
-Script sẽ tải về, kiểm tra SHA256 và khởi chạy ứng dụng.  
-Lần sau chỉ cần gõ `siboot` trong a-Shell.
+4. Lần sau chỉ cần:
 
-### Các lệnh hữu ích
+```sh
+quocchienn
+```
+
+(`siboot` vẫn chạy được để tương thích.)
+
+---
+
+## Ghép nối (Pairing)
+
+### iOS 27+
+
+Trong app: **Công cụ → Ghép nối → Bắt đầu ghép nối**, làm theo hướng dẫn (mã 6 số trong Cài đặt).
+
+### iOS 17.4 – 26.x (cần máy tính 1 lần)
+
+1. Trên máy tính, dùng **idevice_pair** (hoặc công cụ tương đương):
+   - **iOS 26.4+:** chọn **Remote pairing**
+   - **iOS 17.4 – 26.3:** file pairing chuẩn (Lockdown) — chỉ import Remote có thể không đủ
+2. Lưu file `.plist`, gửi sang iPhone (AirDrop / Files).
+3. Trong **quocchienn**: **Công cụ → Ghép nối → Import pairing file**.
+
+---
+
+## Lệnh hữu ích
 
 | Lệnh | Mô tả |
 |------|--------|
-| `quocchienn` | Mở giao diện chính |
-| `siboot refresh` | Gia hạn tất cả app đã cài (rất hữu ích với Apple ID miễn phí – 7 ngày) |
-| `siboot update` | Cập nhật bản mới nhất |
-| `siboot log` | Xem nhật ký khi gặp lỗi |
-| `siboot --version` | Xem phiên bản |
+| `quocchienn` | Mở giao diện |
+| `siboot refresh` | Gia hạn app đã cài (Apple ID free khoảng 7 ngày) |
+| `siboot log` | Xem nhật ký khi lỗi |
+| `siboot --version` | Phiên bản |
 
-## Tiến độ Việt hóa
+Cập nhật trong app (Check for updates) **đã tắt** trên bản này để không ghi đè bản Việt hóa. Cài lại bằng lệnh curl ở trên khi có bản mới trên repo.
 
-Xem file [TRANSLATION.md](TRANSLATION.md) để biết chi tiết tiến độ và danh sách chuỗi đã dịch.
+---
 
-Hiện tại phần giao diện chính vẫn đang dùng bản gốc tiếng Anh. Các chuỗi quan trọng (pairing, thông báo lỗi, tab) đang được Việt hóa dần.
+## Tạo Shortcut iOS
 
-## Lưu ý quan trọng
+1. App **Phím tắt** → **+** → thêm thao tác chạy lệnh a-Shell (hoặc mở a-Shell).
+2. Lệnh: `quocchienn`
+3. Đặt tên, thêm ra Màn hình chính.
 
-- Chỉ chạy script từ nguồn chính thức của repo này.
-- Ứng dụng sẽ yêu cầu đăng nhập Apple ID. Mật khẩu chỉ gửi tới Apple, không lưu lại.
-- Với Apple ID miễn phí, app chỉ có hiệu lực 7 ngày. Dùng `siboot refresh` hoặc tạo Lối tắt tự động để gia hạn.
+Trong app (tab Giới thiệu) cũng có nút **Sao chép lệnh**.
 
-## Nguồn gốc
+---
 
-Dựa trên [FrizzleM/siboot](https://github.com/FrizzleM/siboot).  
-Bản Việt hóa này được duy trì độc lập.
+## Lưu ý
 
-## Giấy phép
+- Chỉ cài từ repo này; kiểm tra SHA256 trong `install.sh`.
+- Apple ID chỉ dùng để ký app trên máy; không gửi về server của bản này.
+- Giữ **a-Shell** mở khi đang cài — iOS dừng app nền.
+- Bản này **độc lập**, không đồng bộ tự động với upstream FrizzleM.
 
-Giữ nguyên giấy phép của bản gốc (xem repo gốc để biết chi tiết).
+---
+
+## Nguồn và giấy phép
+
+Dựa trên [FrizzleM/siboot](https://github.com/FrizzleM/siboot). Giữ giấy phép và ghi công bản gốc. Giao diện / thông báo / hướng dẫn tiếng Việt và branding **quocchienn** do repo này duy trì.
