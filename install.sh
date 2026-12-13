@@ -1,32 +1,24 @@
 #!/bin/sh
-# quocchienn 2.1.0-vi
+# quocchienn 2.1.0-vi — iOS 18 via Remote Pairing import
 # curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 
-SHA256=610f80dbcd444b3f5c3d9e0619ee91451b36c9487e90a9baedb32e31a7d0160c
+SHA256=da1975b3f5f38c7491715aef0231b50c8f353c7e44ece0416320b7eee1b9211a
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
-# Chỉ raw GitHub (tránh lỗi curl với URL jsDelivr có dấu @ trên một số máy)
 BASE="https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/${BRANCH}"
-if [ -n "$SIBOOT_BASE" ]; then
-  BASE="$SIBOOT_BASE"
-fi
+if [ -n "$SIBOOT_BASE" ]; then BASE="$SIBOOT_BASE"; fi
 
 DOCS="$HOME/Documents"
 WORK="$DOCS/.siboot/install"
 ok=1
 installed=0
 
-if [ "$TERM_PROGRAM" != "a-Shell" ]; then
-  echo "Chỉ chạy trong a-Shell / a-Shell mini."
-  ok=0
-fi
-
+if [ "$TERM_PROGRAM" != "a-Shell" ]; then echo "Chỉ chạy trong a-Shell."; ok=0; fi
 if [ "$ok" = 1 ]; then
   rm -rf "$WORK"
   mkdir -p "$WORK" "$DOCS/bin" 2>/dev/null || { echo "Không ghi được $DOCS."; ok=0; }
 fi
-
 if [ "$ok" = 1 ]; then
   printf '%s\n' \
     'import hashlib, sys' \
@@ -49,27 +41,14 @@ if [ "$ok" = 1 ]; then
     'open(done, "w").write(version)' \
     'print("Đã cài quocchienn %s." % version)' \
     > "$WORK/check.py"
-
   URL="$BASE/$FILE"
   echo "Đang tải quocchienn $VERSION..."
-  echo "URL: $URL"
   rm -f "$WORK/siboot.zip"
   curl -fsSL --connect-timeout 30 -o "$WORK/siboot.zip" "$URL"
   python3 "$WORK/check.py" "$WORK/siboot.zip" "$SHA256" "$WORK/done" "$BASE"
-
-  if [ -f "$WORK/done" ]; then
-    installed=1
-    echo "Lần sau gõ: quocchienn"
-  else
-    echo "Tải thất bại. Kiểm tra mạng hoặc upload lại ashell/bin/siboot.zip đúng SHA."
-  fi
+  if [ -f "$WORK/done" ]; then installed=1; echo "Lần sau: quocchienn"; else echo "Tải thất bại — hãy upload đúng ashell/bin/siboot.zip."; fi
   rm -rf "$WORK"
 fi
-
 if [ "$installed" = 1 ] && [ -z "$SIBOOT_NO_START" ]; then
-  if [ -x "$DOCS/bin/quocchienn" ]; then
-    python3 "$DOCS/bin/quocchienn"
-  else
-    python3 "$DOCS/bin/siboot"
-  fi
+  if [ -x "$DOCS/bin/quocchienn" ]; then python3 "$DOCS/bin/quocchienn"; else python3 "$DOCS/bin/siboot"; fi
 fi
