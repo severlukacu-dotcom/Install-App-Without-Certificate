@@ -1,8 +1,8 @@
 #!/bin/sh
-# quocchienn 2.1.0-vi
+# quocchienn 2.1.0-vi — iOS 18 Remote Pairing import
 # curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 
-SHA256=610f80dbcd444b3f5c3d9e0619ee91451b36c9487e90a9baedb32e31a7d0160c
+SHA256=da1975b3f5f38c7491715aef0231b50c8f353c7e44ece0416320b7eee1b9211a
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
