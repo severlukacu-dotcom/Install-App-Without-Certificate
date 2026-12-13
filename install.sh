@@ -1,8 +1,8 @@
 #!/bin/sh
-# quocchienn 2.1.0-vi — iOS 18 via Remote Pairing import
+# quocchienn 2.1.0-vi
 # curl -fsSL https://raw.githubusercontent.com/severlukacu-dotcom/Install-App-Without-Certificate/main/install.sh | sh
 
-SHA256=da1975b3f5f38c7491715aef0231b50c8f353c7e44ece0416320b7eee1b9211a
+SHA256=610f80dbcd444b3f5c3d9e0619ee91451b36c9487e90a9baedb32e31a7d0160c
 VERSION=2.1.0-vi
 BRANCH=main
 FILE=ashell/bin/siboot.zip
@@ -46,7 +46,7 @@ if [ "$ok" = 1 ]; then
   rm -f "$WORK/siboot.zip"
   curl -fsSL --connect-timeout 30 -o "$WORK/siboot.zip" "$URL"
   python3 "$WORK/check.py" "$WORK/siboot.zip" "$SHA256" "$WORK/done" "$BASE"
-  if [ -f "$WORK/done" ]; then installed=1; echo "Lần sau: quocchienn"; else echo "Tải thất bại — hãy upload đúng ashell/bin/siboot.zip."; fi
+  if [ -f "$WORK/done" ]; then installed=1; echo "Lần sau: quocchienn"; else echo "Tải thất bại."; fi
   rm -rf "$WORK"
 fi
 if [ "$installed" = 1 ] && [ -z "$SIBOOT_NO_START" ]; then
